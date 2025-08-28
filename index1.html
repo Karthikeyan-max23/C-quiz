@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C Programming Quiz</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .question {
+            margin-bottom: 15px;
+        }
+        .question p {
+            font-weight: bold;
+        }
+        .options label {
+            display: block;
+            margin: 5px 0;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+        .result {
+            display: none;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .result.correct {
+            border-color: #4CAF50;
+            color: #4CAF50;
+        }
+        .result.incorrect {
+            border-color: #f44336;
+            color: #f44336;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>C Programming Quiz</h1>
+
+    <div class="quiz-container">
+        <form id="quizForm">
+            <div class="question">
+                <p>1. What is the correct syntax to print a message in C?</p>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="a"> print('Hello World');</label>
+                    <label><input type="radio" name="q1" value="b"> printf('Hello World');</label>
+                    <label><input type="radio" name="q1" value="c"> printf("Hello World");</label>
+                    <label><input type="radio" name="q1" value="d"> print("Hello World");</label>
+                </div>
+            </div>
+
+            <div class="question">
+                <p>2. Which of the following is a valid variable name in C?</p>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="a"> 1variable</label>
+                    <label><input type="radio" name="q2" value="b"> variable_1</label>
+                    <label><input type="radio" name="q2" value="c"> @variable</label>
+                    <label><input type="radio" name="q2" value="d"> #variable</label>
+                </div>
+            </div>
+
+            <!-- Add more questions here following the same structure -->
+
+            <button type="button" class="submit-btn" onclick="submitQuiz()">Submit Quiz</button>
+        </form>
+
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        function submitQuiz() {
+            var correctAnswers = {
+                q1: 'c',
+                q2: 'b',
+                // Add correct answers for other questions here
+            };
+
+            var totalQuestions = Object.keys(correctAnswers).length;
+            var score = 0;
+            var form = document.forms['quizForm'];
+
+            for (var q in correctAnswers) {
+                var selectedOption = form[q].value;
+                if (selectedOption === correctAnswers[q]) {
+                    score++;
+                }
+            }
+
+            var resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            if (score === totalQuestions) {
+                resultDiv.textContent = 'Congratulations! You answered all questions correctly.';
+                resultDiv.className = 'result correct';
+            } else {
+                resultDiv.textContent = 'You scored ' + score + ' out of ' + totalQuestions + '. Try again!';
+                resultDiv.className = 'result incorrect';
+            }
+        }
+    </script>
+
+</body>
+</html>
